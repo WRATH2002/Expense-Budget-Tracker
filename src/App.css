@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@font-face {
+  font-family: sl;
+  src: url(./assets/font/SF-Pro-Text-Light.otf);
+}
+@font-face {
+  font-family: sr;
+  src: url(./assets/font/SF-Pro-Text-Regular.otf);
+}
+@font-face {
+  font-family: sm;
+  src: url(./assets/font/SF-Pro-Text-Medium.otf);
+}
+@font-face {
+  font-family: ssb;
+  src: url(./assets/font/SF-Pro-Text-Semibold.otf);
+}
+@font-face {
+  font-family: sb;
+  src: url(./assets/font/SF-Pro-Text-Bold.otf);
+}
+@font-face {
+  font-family: sh;
+  src: url(./assets/font/SF-Pro-Text-Heavy.otf);
+}
