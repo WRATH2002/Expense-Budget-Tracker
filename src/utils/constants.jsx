@@ -7,4 +7,8 @@ const dummyBanks = [
   },
 ];
 
-export { dummyBanks };
+const firebaseFirestorePathInfo = {
+  userSpaceCollection: "userSpace",
+};
+
+export { dummyBanks, firebaseFirestorePathInfo };

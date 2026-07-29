@@ -20,6 +20,7 @@ export default function MainContainer() {
   // ---- For authentication checking
   const [isUserAuthorized, setIsUserAuthorizedcheck] = useState(false);
   const [checkingAuthorized, setCheckingAuthorized] = useState(true);
+  const [userInfo, setUserInfo] = useState(null);
 
   // ---- State variables
   const [categoryTab, setCategoryTab] = useState("Dashboard");
@@ -37,6 +38,8 @@ export default function MainContainer() {
     navigate(`/user/welcomeUser/user?ID=${userId}/${path}`);
   }
 
+  console.log("aa", userInfo);
+
   return (
     <>
       <div className="w-full fixed bottom-0 left-0 h-[100px] bg-linear-to-t from-[#000000] via-[#00000060] to-transparent z-[20]"></div>
@@ -44,6 +47,7 @@ export default function MainContainer() {
         setIsUserAuthorizedcheck={setIsUserAuthorizedcheck}
         setCheckingAuthorized={setCheckingAuthorized}
         setUserId={setUserId}
+        setUserInfo={setUserInfo}
       />
       <div className={"w-full h-[100svh] flex justify-start items-start "}>
         {isUserAuthorized && !checkingAuthorized && (
@@ -53,7 +57,7 @@ export default function MainContainer() {
             ) : categoryTab == "Dashboard" ? (
               <Accounts />
             ) : (
-              <Settings />
+              <Settings userInfo={userInfo} />
             )}
             <Navbar
               setCategoryTab={setCategoryTab}
