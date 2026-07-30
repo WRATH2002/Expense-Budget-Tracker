@@ -53,7 +53,7 @@ export default function MainContainer() {
         {isUserAuthorized && !checkingAuthorized && (
           <>
             {categoryTab == "AddTransaction" ? (
-              <AddTransaction />
+              <AddTransaction userInfo={userInfo} />
             ) : categoryTab == "Dashboard" ? (
               <Accounts />
             ) : (
@@ -73,7 +73,7 @@ export default function MainContainer() {
 
 const Navbar = ({ setCategoryTab, categoryTab, redirectToPath }) => {
   return (
-    <div className="w-[100%] h-[50px] fixed bottom-[20px] left-0  flex justify-center items-start z-[300]">
+    <div className="w-[100%] h-[48px] fixed bottom-[15px] left-0  flex justify-center items-start z-[300]">
       <div className="w-auto h-full flex flex-col justify-center items-center z-[300]">
         <div className="w-auto min-h-full z-[301]">
           <Squircle
@@ -171,7 +171,7 @@ const Navbar = ({ setCategoryTab, categoryTab, redirectToPath }) => {
         </div>
         <Squircle
           cornerRadius={20}
-          className="w-full min-h-full mt-[-50px] z-[300] bg-[#ffffff29] backdrop-blur-[10px] p-[6px]"
+          className="w-full min-h-full mt-[-48px] z-[300] bg-[#ffffff29] backdrop-blur-[10px] p-[6px]"
         >
           <Squircle
             cornerRadius={14}
@@ -195,7 +195,7 @@ const Navbar = ({ setCategoryTab, categoryTab, redirectToPath }) => {
       </div>
       <Squircle
         cornerRadius={20}
-        className="w-[50px] h-[50px] ml-[10px] z-[300] bg-[#ffffff29] backdrop-blur-[10px] p-[6px] flex justify-center items-center"
+        className="w-[48px] h-[48px] ml-[10px] z-[300] bg-[#ffffff29] backdrop-blur-[10px] p-[6px] flex justify-center items-center"
         onClick={() => {
           setCategoryTab("AddTransaction");
           redirectToPath("AddTransaction");

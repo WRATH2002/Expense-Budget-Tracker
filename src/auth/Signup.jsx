@@ -12,6 +12,7 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { arrayUnion, serverTimestamp } from "firebase/firestore";
 import { useNavigate, useParams } from "react-router-dom";
+import { firebaseFirestorePathInfo } from "../utils/constants";
 // import { toolbarItems } from "../../utils/constant";
 // import { processStringEncrypt } from "../../utils/functions";
 // import { formatDate } from "../../utils/functionsConstant";
@@ -95,9 +96,16 @@ export default function Signup() {
     let tempCreationTime = formatDateTime(new Date().toLocaleString());
     let nameAfterFormating = formattedName();
 
+    let setUpInfo = {};
+
+    firebaseFirestorePathInfo?.transactionInfoDocuments?.map((data) => {
+      let attributeName = `isSetupDone_${data}`;
+      setUpInfo[attributeName] = false;
+    });
+
     // ---------- Adding user to allUsers List
-    db.collection("allUsers")
-      .doc("allUsers")
+    db.collection(firebaseFirestorePathInfo?.allUserInfoCollection)
+      .doc(firebaseFirestorePathInfo?.allUserInfoCollection)
       .update({
         allUsers: arrayUnion({
           name: nameAfterFormating,
@@ -110,51 +118,64 @@ export default function Signup() {
       });
 
     // ---------- Creating User Space
-    db.collection("userSpace").doc(user.uid).set({
-      name: nameAfterFormating,
-      email: email,
-      phoneNo: "",
-      password: password,
-      photoURL: "",
-      userID: user?.uid,
-      theme: false,
-      showDateWiseGrouped: true,
+    db.collection(firebaseFirestorePathInfo?.userSpaceCollection)
+      .doc(user.uid)
+      .set({
+        name: nameAfterFormating,
+        email: email,
+        phoneNo: "",
+        password: password,
+        photoURL: "",
+        userID: user?.uid,
+        theme: false,
+        userName: "",
+        monthlyIncome: 0,
+        monthlyBudget: 0,
+        setMonthlyIncomee: false,
+        categoryWiseBudget: {},
+        isPinNeeded: false,
+        pin: "",
+        accountCreationDate: tempCreationTime,
+        ...setUpInfo,
+      });
+
+    firebaseFirestorePathInfo?.transactionInfoDocuments?.map((data) => {
+      db.collection(firebaseFirestorePathInfo?.userSpaceCollection)
+        .doc(user.uid)
+        .collection(firebaseFirestorePathInfo?.transactionInfoCollection)
+        .doc(user.uid)
+        .collection(data)
+        .doc(data)
+        .set({
+          isSetupDone: false,
+        });
     });
 
-    // ---------- Inside User Space creating All Transaction Space
-    db.collection("userSpace")
-      .doc(user.uid)
-      .collection("AllTransactionsSpace")
-      .doc("AllTransactions")
-      .set({
-        AllTransactions: [],
-      });
+    // // ---------- Inside User Space creating All Transaction Space
+    // db.collection(firebaseFirestorePathInfo?.userSpaceCollection)
+    //   .doc(user.uid)
+    //   .collection("AllTransactionsSpace")
+    //   .doc("SplitTransactions")
+    //   .set({
+    //     splitSpaceInfo: [],
+    //   });
 
-    // ---------- Inside User Space creating All Transaction Space
-    db.collection("userSpace")
-      .doc(user.uid)
-      .collection("AllTransactionsSpace")
-      .doc("SplitTransactions")
-      .set({
-        splitSpaceInfo: [],
-      });
+    // db.collection("userSpace")
+    //   .doc(user.uid)
+    //   .collection("AllTransactionsSpace")
+    //   .doc("AllSplitSpaceName")
+    //   .set({
+    //     AllSplitSpaceName: [],
+    //   });
 
-    db.collection("userSpace")
-      .doc(user.uid)
-      .collection("AllTransactionsSpace")
-      .doc("AllSplitSpaceName")
-      .set({
-        AllSplitSpaceName: [],
-      });
-
-    db.collection("userSpace")
-      .doc(user.uid)
-      .collection("AllTransactionsSpace")
-      .doc("Banks")
-      .set({
-        AllBanks: [],
-        activeBankCode: "",
-      });
+    // db.collection("userSpace")
+    //   .doc(user.uid)
+    //   .collection("AllTransactionsSpace")
+    //   .doc("Banks")
+    //   .set({
+    //     AllBanks: [],
+    //     activeBankCode: "",
+    //   });
 
     console.log(
       `%cYou have successfuly %cSigned Up%c !\n%cUserID :%c ${user?.uid}\n%cName :%c ${nameAfterFormating}\n%cEmail :%c ${email}`,
@@ -252,7 +273,7 @@ export default function Signup() {
     ) {
       createUserWithEmailAndPassword(
         auth,
-        email.trim().split("@gmail.com")[0] + ".splitwise@gmail.com",
+        email.trim().split("@gmail.com")[0] + ".expenso@gmail.com",
         password,
       )
         .then((userCredential) => {
@@ -629,159 +650,6 @@ export default function Signup() {
         >
           <div>{error} *</div>
         </div>
-
-        {/* <div className="w-full h-[40px] flex flex-col justify-start items-start mt-[20px] ">
-          <div
-            className={
-              "w-full min-h-full max-h-full mb-[-40px] flex items-start justify-start pl-[10px] " +
-              (nameField || name.length > 0
-                ? " pt-[0px] text-[11px]"
-                : " pt-[20px] text-[14px]")
-            }
-            style={{ transition: ".3s" }}
-          >
-            <div
-              className={
-                "bg-[#ffffff] h-[4px] mt-[-2px]  flex justify-center items-center px-[3px] text-[#9ba6aa]" +
-                (nameField || name.length > 0 ? " z-[10]" : " z-[0]")
-              }
-              style={{
-                zIndex: nameField || name.length > 0 ? "100" : "0",
-                // transition: ".3s",
-              }}
-            >
-              Name
-            </div>
-          </div>
-          <input
-            className="w-full h-[40px] border-[1.5px] border-[#ededed] rounded-lg bg-transparent px-[12px] outline-none "
-            style={{ zIndex: "5" }}
-            value={name}
-            onChange={(e) => {
-              setName(e.target.value);
-              setError("");
-            }}
-            onFocus={() => {
-              setNameField(true);
-            }}
-            onBlur={() => {
-              setNameField(false);
-            }}
-          ></input>
-        </div>
-        <div className="w-full h-[40px] flex flex-col justify-start items-start mt-[15px] ">
-          <div
-            className={
-              "w-full min-h-full max-h-full mb-[-40px] flex items-start justify-start pl-[10px] " +
-              (emailField || email.length > 0
-                ? " pt-[0px] text-[11px]"
-                : " pt-[20px] text-[14px]")
-            }
-            style={{ transition: ".3s" }}
-          >
-            <div
-              className={
-                "bg-[#ffffff] h-[4px] mt-[-2px]  flex justify-center items-center px-[3px] text-[#9ba6aa]" +
-                (emailField || email.length > 0 ? " z-[10]" : " z-[0]")
-              }
-              style={{
-                zIndex: emailField || email.length > 0 ? "100" : "0",
-                // transition: ".3s",
-              }}
-            >
-              Email
-            </div>
-          </div>
-          <input
-            className="w-full h-[40px] border-[1.5px] border-[#ededed] rounded-lg bg-transparent px-[12px] outline-none "
-            style={{ zIndex: "5" }}
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setError("");
-            }}
-            onFocus={() => {
-              setEmailField(true);
-            }}
-            onBlur={() => {
-              setEmailField(false);
-            }}
-          ></input>
-        </div>
-        <div className="w-full h-[40px] flex flex-col justify-start items-start mt-[15px] ">
-          <div
-            className={
-              "w-full min-h-full max-h-full mb-[-40px] flex items-start justify-start pl-[10px] " +
-              (passwordField || password.length > 0
-                ? " pt-[0px] text-[11px]"
-                : " pt-[20px] text-[14px]")
-            }
-            style={{ transition: ".3s" }}
-          >
-            <div
-              className={
-                "bg-[#ffffff] h-[4px] mt-[-2px]  flex justify-center items-center px-[3px] text-[#9ba6aa]" +
-                (passwordField || password.length > 0 ? " z-[10]" : " z-[0]")
-              }
-              style={{
-                zIndex: passwordField || password.length > 0 ? "100" : "0",
-                // transition: ".3s",
-              }}
-            >
-              Password
-            </div>
-          </div>
-          <div
-            className="w-full h-[40px]  bg-transparent flex justify-start items-center "
-            style={{ zIndex: "5" }}
-          >
-            <input
-              className="w-full h-[40px] border-[1.5px] border-[#ededed] rounded-lg bg-transparent px-[12px] pr-[52px] outline-none "
-              style={{ zIndex: "5" }}
-              value={password}
-              type={!showPass ? "password" : "text"}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setError("");
-              }}
-              onFocus={() => {
-                setPasswordField(true);
-              }}
-              onBlur={() => {
-                setPasswordField(false);
-              }}
-            ></input>
-            <div
-              className="w-[40px] h-full ml-[-40px] flex justify-center items-center cursor-pointer z-20"
-              onClick={() => {
-                setShowPass(!showPass);
-              }}
-            >
-              {showPass ? (
-                <EyeOff width={15} height={15} strokeWidth={1.9} />
-              ) : (
-                <Eye width={15} height={15} strokeWidth={1.9} />
-              )}
-            </div>
-          </div>
-        </div>
-        <div
-          className={
-            "w-full flex justify-end items-center text-[12px] mt-[5px] text-[#ff3b00]" +
-            (error.length > 0 ? " flex" : " hidden")
-          }
-        >
-          <div>{error} *</div>
-        </div> */}
-
-        {/* <div
-          className="w-full h-[40px] mt-[30px] rounded-lg bg-[#27344c] text-[white] text-[14px] flex justify-center items-center cursor-pointer"
-          onClick={() => {
-            signUp();
-          }}
-        >
-          Sign Up
-        </div> */}
 
         <div
           style={{ zIndex: "10" }}

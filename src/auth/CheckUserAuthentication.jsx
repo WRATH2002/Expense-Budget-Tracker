@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import firebase, { db } from "../firebase";
-import { firebaseFirestorePathInfo } from "../utils/constants";
 import { onSnapshot } from "firebase/firestore";
+import { firebaseFirestorePathInfo } from "../utils/constants";
 
 export default function CheckUserAuthentication({
   setUserId,
@@ -30,6 +30,13 @@ export default function CheckUserAuthentication({
         theme: snapshot?.data()?.theme,
         userId: user?.uid,
         username: "",
+        monthlyIncome: snapshot?.data()?.monthlyIncome,
+        monthlyBudget: snapshot?.data()?.monthlyBudget,
+        setMonthlyIncomee: snapshot?.data()?.setMonthlyIncomee,
+        categoryWiseBudget: snapshot?.data()?.categoryWiseBudget,
+        isPinNeeded: snapshot?.data()?.isPinNeeded,
+        pin: snapshot?.data()?.pin,
+        accountCreationDate: snapshot?.data()?.accountCreationDate,
       };
       setUserInfo(userInfo);
     });

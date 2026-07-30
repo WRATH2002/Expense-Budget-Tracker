@@ -140,7 +140,7 @@ export default function Login(props) {
     if (email?.toLowerCase()?.includes("@gmail.com") && password?.length >= 8) {
       signInWithEmailAndPassword(
         auth,
-        email.trim().split("@gmail.com")[0] + ".splitwise@gmail.com",
+        email.trim().split("@gmail.com")[0] + ".expenso@gmail.com",
         password,
       )
         .then((userCredential) => {
