@@ -3,28 +3,27 @@
 // import { FloppyDisk } from "@gravity-ui/icons";
 import {
   Button,
+  Calendar,
+  DateField,
+  DatePicker,
   Description,
+  ErrorMessage,
   FieldError,
   FieldGroup,
   Fieldset,
   Form,
   Input,
   Label,
+  ListBox,
+  Select,
+  Switch,
   Tag,
   TagGroup,
   TextArea,
   TextField,
-  ErrorMessage,
-  Calendar,
-  DateField,
-  DatePicker,
-  ListBox,
-  Select,
-  Switch,
   toast,
   Toast,
 } from "@heroui/react";
-import { Plus } from "@gravity-ui/icons";
 import {
   Add01Icon,
   ArrowDataTransferHorizontalIcon,
@@ -35,7 +34,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useMemo, useState } from "react";
 import firebase, { db } from "../firebase";
 import { firebaseFirestorePathInfo } from "../utils/constants";
-import { arrayUnion } from "firebase/firestore";
 
 export function FormFields({ bankOption, allAccountRelatedInfo }) {
   const [selected, setSelected] = useState(new Set(["expense"]));

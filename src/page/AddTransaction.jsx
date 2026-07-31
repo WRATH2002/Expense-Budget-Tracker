@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { TextInputField } from "../heroComponents/TextInputField";
-import { DatePickerInputField } from "../heroComponents/DatePickerInputField";
+import { onSnapshot } from "firebase/firestore";
+import { useEffect, useState } from "react";
+import firebase, { db } from "../firebase";
 import { FormFields } from "../heroComponents/FormFields";
 import { dummyBanks, firebaseFirestorePathInfo } from "../utils/constants";
-import firebase, { db } from "../firebase";
-import { onSnapshot } from "firebase/firestore";
 // import { CustomRenderFunction } from "../CustomRenderFunction";
 
 export default function AddTransaction({ userInfo }) {

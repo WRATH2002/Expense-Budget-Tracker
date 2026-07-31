@@ -1,21 +1,12 @@
+import { useState } from "react";
 import "./App.css";
-import { useEffect, useRef, useState } from "react";
 
 // --------------- Firebase related imports
-import { db } from "./firebase";
-import {
-  arrayRemove,
-  arrayUnion,
-  onSnapshot,
-  serverTimestamp,
-} from "firebase/firestore";
-import firebase from "./firebase";
 
 // --------------- React Router DOM related imports
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useNavigate, useParams } from "react-router-dom";
-import Signup from "./auth/Signup";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import Login from "./auth/Login";
+import Signup from "./auth/Signup";
 import LandingPage from "./components/LandingPage";
 import MainContainer from "./components/MainContainer";
 

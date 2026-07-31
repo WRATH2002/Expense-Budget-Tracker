@@ -1,4 +1,4 @@
-import { Description, Label, SearchField } from "@heroui/react";
+import { SearchField } from "@heroui/react";
 
 export function SearchFieldInput() {
   return (

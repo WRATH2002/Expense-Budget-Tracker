@@ -1,19 +1,12 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 // --------------- Firebase related imports
-import { auth, db } from "../firebase";
 import { onAuthStateChanged } from "firebase/auth";
-import {
-  arrayRemove,
-  arrayUnion,
-  onSnapshot,
-  serverTimestamp,
-} from "firebase/firestore";
-import firebase from "../firebase";
+import { onSnapshot } from "firebase/firestore";
+import { auth, db } from "../firebase";
 
 // --------------- React Router DOM related imports
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 // --------------- Components related imports
 
@@ -48,7 +41,7 @@ export default function LandingPage() {
           "%cYou are not %cLogged In%c !",
           "color: orange;",
           "color: orange; font-weight: bold;",
-          "color: orange;"
+          "color: orange;",
         );
 
         navigateToPage("/");

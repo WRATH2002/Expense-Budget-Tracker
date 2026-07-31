@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
+import { onSnapshot } from "firebase/firestore";
+import { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import firebase, { db } from "../firebase";
-import { onSnapshot } from "firebase/firestore";
 import { firebaseFirestorePathInfo } from "../utils/constants";
 
 export default function CheckUserAuthentication({
@@ -9,6 +9,7 @@ export default function CheckUserAuthentication({
   setIsUserAuthorizedcheck,
   setCheckingAuthorized,
   setUserInfo,
+  setAllTransactions,
 }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -19,6 +20,14 @@ export default function CheckUserAuthentication({
     const userRef = db
       .collection(firebaseFirestorePathInfo?.userSpaceCollection)
       .doc(user?.uid);
+
+    const allTransactionRef = db
+      .collection(firebaseFirestorePathInfo?.userSpaceCollection)
+      .doc(user?.uid)
+      .collection(firebaseFirestorePathInfo?.transactionInfoCollection)
+      .doc(user?.uid)
+      .collection(firebaseFirestorePathInfo?.allTransactionDocument)
+      .doc(firebaseFirestorePathInfo?.allTransactionDocument);
 
     onSnapshot(userRef, (snapshot) => {
       userInfo = {
@@ -39,6 +48,16 @@ export default function CheckUserAuthentication({
         accountCreationDate: snapshot?.data()?.accountCreationDate,
       };
       setUserInfo(userInfo);
+    });
+
+    onSnapshot(allTransactionRef, (snapshot) => {
+      console.log(
+        "S",
+        snapshot?.data()?.firebaseFirestorePathInfo?.allTransactionDocument,
+      );
+      setAllTransactions(
+        snapshot?.data()[firebaseFirestorePathInfo?.allTransactionDocument],
+      );
     });
   }
 

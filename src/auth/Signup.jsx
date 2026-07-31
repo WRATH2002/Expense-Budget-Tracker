@@ -1,21 +1,14 @@
-import React, { useEffect } from "react";
-import { auth } from "../firebase";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
 } from "firebase/auth";
-import { db } from "../firebase";
-import { useState } from "react";
-// import { FcGoogle } from "react-icons/fc";
-
+import { arrayUnion } from "firebase/firestore";
 import { Eye, EyeOff } from "lucide-react";
-import { arrayUnion, serverTimestamp } from "firebase/firestore";
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { auth, db } from "../firebase";
 import { firebaseFirestorePathInfo } from "../utils/constants";
-// import { toolbarItems } from "../../utils/constant";
-// import { processStringEncrypt } from "../../utils/functions";
-// import { formatDate } from "../../utils/functionsConstant";
 
 export default function Signup() {
   const [name, setName] = useState("");

@@ -1,19 +1,17 @@
-import React, { useEffect, useState } from "react";
-import { Squircle } from "corner-smoothing";
-import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  DashboardSquareSettingIcon,
   Home02Icon,
   Notification01Icon,
   PlusSignIcon,
   Settings03Icon,
   TransactionHistoryIcon,
 } from "@hugeicons/core-free-icons";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import firebase from "../../firebase";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Squircle } from "corner-smoothing";
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import CheckUserAuthentication from "../auth/CheckUserAuthentication";
-import AddTransaction from "../page/AddTransaction";
 import Accounts from "../page/Accounts";
+import AddTransaction from "../page/AddTransaction";
 import Settings from "../page/Settings";
 
 export default function MainContainer() {
@@ -21,6 +19,7 @@ export default function MainContainer() {
   const [isUserAuthorized, setIsUserAuthorizedcheck] = useState(false);
   const [checkingAuthorized, setCheckingAuthorized] = useState(true);
   const [userInfo, setUserInfo] = useState(null);
+  const [allTransactions, setAllTransactions] = useState([]);
 
   // ---- State variables
   const [categoryTab, setCategoryTab] = useState("Dashboard");
@@ -48,6 +47,7 @@ export default function MainContainer() {
         setCheckingAuthorized={setCheckingAuthorized}
         setUserId={setUserId}
         setUserInfo={setUserInfo}
+        setAllTransactions={setAllTransactions}
       />
       <div className={"w-full h-[100svh] flex justify-start items-start "}>
         {isUserAuthorized && !checkingAuthorized && (
@@ -57,7 +57,7 @@ export default function MainContainer() {
             ) : categoryTab == "Dashboard" ? (
               <Accounts />
             ) : (
-              <Settings userInfo={userInfo} />
+              <Settings userInfo={userInfo} allTransactions={allTransactions} />
             )}
             <Navbar
               setCategoryTab={setCategoryTab}

@@ -1,3 +1,9 @@
+import {
+  getThisMonthRange,
+  getPreviousMonthRange,
+  getLastFinancialYearRange,
+} from "./functions";
+
 const dummyBanks = [
   {
     label: "HDFC Bank",
@@ -25,4 +31,26 @@ const firebaseFirestorePathInfo = {
   allPendingPaymentDocument: "allPendingPayments",
 };
 
-export { dummyBanks, firebaseFirestorePathInfo };
+const typeOfExport = [
+  {
+    isRange: true,
+    title: "This Month",
+    getRange: getThisMonthRange,
+  },
+  {
+    isRange: true,
+    title: "Previous Month",
+    getRange: getPreviousMonthRange,
+  },
+  {
+    isRange: true,
+    title: "Last Financial Year",
+    getRange: getLastFinancialYearRange,
+  },
+  {
+    isRange: false,
+    title: "Custom Date Range",
+  },
+];
+
+export { dummyBanks, firebaseFirestorePathInfo, typeOfExport };

@@ -1,12 +1,12 @@
-import React, { useEffect } from "react";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { useEffect } from "react";
 import { auth } from "../firebase";
-import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 // import { FcGoogle } from "react-icons/fc";
 
-import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
-import { useNavigate, useParams } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Login(props) {
   const [email, setEmail] = useState("");

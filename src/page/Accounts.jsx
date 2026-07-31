@@ -1,4 +1,3 @@
-import React from "react";
 import { SearchFieldInput } from "../heroComponents/SearchFieldInput";
 import { TableView } from "../heroComponents/TableView";
 
