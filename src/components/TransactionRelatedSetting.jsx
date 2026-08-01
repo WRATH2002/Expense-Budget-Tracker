@@ -19,11 +19,39 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useState } from "react";
 import { typeOfExport } from "../utils/constants";
+import { useRef } from "react";
 
 export default function TransactionRelatedSetting({ allTransactions }) {
   const [dateRange, setDateRange] = useState(null);
   const [value, setValue] = useState("");
   const [showDateRange, setShowDateRange] = useState(false);
+
+  const fileInputRef = useRef(null);
+
+  const handleFileImport = (e) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = (event) => {
+      try {
+        const importedData = JSON.parse(event.target.result);
+
+        console.log("Imported Data:", importedData);
+
+        toast.success("Transactions imported successfully.");
+      } catch (error) {
+        toast.danger("Failed to import transactions.", error.message);
+      }
+
+      // Allow selecting the same file again
+      e.target.value = "";
+    };
+
+    reader.readAsText(file);
+  };
 
   function exportTransactions(transactions, dateRange) {
     try {
@@ -97,19 +125,39 @@ export default function TransactionRelatedSetting({ allTransactions }) {
             </div>
           </Modal.Trigger>
 
-          <Modal.Backdrop variant="opaque">
-            <Modal.Container placement={"bottom"} className="mb-[160px]">
+          <Modal.Backdrop variant="blur">
+            <Modal.Container placement={"bottom"} className="mb-[130px]">
               <Modal.Dialog className="sm:max-w-[360px]">
                 <Modal.CloseTrigger />
                 <Modal.Header>
-                  <Modal.Heading className="mt-[-8px]">
-                    Sign out of your account?
+                  <Modal.Heading className="mt-[-8px] text-[20px] font-[ssb]">
+                    Import Transactions
                   </Modal.Heading>
                   <Description className="text-[12px] mt-[0px] mb-[10px] pr-[30px]">
-                    You'll need to sign in again to access your account. Any
-                    unsaved changes will be lost.
+                    Upload the exported JSON file to import transactions into
+                    your account. Please ensure the file is in the correct
+                    format.
                   </Description>
                 </Modal.Header>
+                <Modal.Body>
+                  <div className="w-full flex justify-center items-center">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".json"
+                      className="hidden"
+                      onChange={handleFileImport}
+                    />
+
+                    {/* Custom button/div */}
+                    <div
+                      onClick={() => fileInputRef.current?.click()}
+                      className="px-4 py-2 w-full rounded-xl h-[100px] bg-[#27272a] text-white rounded-lg cursor-pointer hover:bg-blue-700 transition"
+                    >
+                      Import Transactions
+                    </div>
+                  </div>
+                </Modal.Body>
                 <Modal.Footer>
                   <Button
                     className="w-full rounded-xl"

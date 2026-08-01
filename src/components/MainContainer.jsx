@@ -13,6 +13,7 @@ import CheckUserAuthentication from "../auth/CheckUserAuthentication";
 import Accounts from "../page/Accounts";
 import AddTransaction from "../page/AddTransaction";
 import Settings from "../page/Settings";
+import Transactions from "../page/Transactions";
 
 export default function MainContainer() {
   // ---- For authentication checking
@@ -56,6 +57,8 @@ export default function MainContainer() {
               <AddTransaction userInfo={userInfo} />
             ) : categoryTab == "Dashboard" ? (
               <Accounts />
+            ) : categoryTab == "Transaction" ? (
+              <Transactions allTransactions={allTransactions} />
             ) : (
               <Settings userInfo={userInfo} allTransactions={allTransactions} />
             )}
@@ -177,11 +180,11 @@ const Navbar = ({ setCategoryTab, categoryTab, redirectToPath }) => {
             cornerRadius={14}
             className={
               " h-full text-[9px] text-wrap w-[50px] flex justify-center items-center z-[302] bg-[#0486f7af] drop-shadow-sm " +
-              (categoryTab == "Home"
+              (categoryTab == "Dashboard"
                 ? " ml-[0px]"
-                : categoryTab == "Dashboard"
+                : categoryTab == "Transaction"
                   ? " ml-[44px]"
-                  : categoryTab == "AddTransaction"
+                  : categoryTab == "Home"
                     ? " ml-[88px]"
                     : categoryTab == "Notification"
                       ? " ml-[132px]"
